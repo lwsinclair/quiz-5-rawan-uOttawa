@@ -1,0 +1,8 @@
+{
+  "bundle": "t001_quiz5_diabetes_linkage",
+  "source_file": "EPI5143_Winter2020_Quiz5_RizwanAwan.sas",
+  "source_blob_sha": "e94312dceab0de9e329133b919b6dd26960befdd",
+  "source_commit": "a73d79539f8b5ed10b09a05b79d2eb0c29eafa01",
+  "tier": "real_data",
+  "notes": "Full quiz pipeline unchanged: filters NhrAbstracts to 2003-2004 admissions via year(datepart()), nodupkey sort, flattens NhrDiagnosis into a per-encounter diabetes flag using first./last. BY-group logic with the in: prefix-match operator on ICD codes (250/E10/E11) and retain, left-joins spine to the diabetes flag with merge/in=/rename, then PROC FREQ on DM. External SAS Studio libraries classdat (/folders/myfolders/class_data) and quiz5 are replaced by two small mock WORK source datasets (NhrAbstracts 10 rows, NhrDiagnosis 12 rows) created in autoexec.sas with matching column names/types; library prefixes dropped to WORK. Output: DM=0 5 (62.50%), DM=1 3 (37.50%), 8 encounters."
+}
